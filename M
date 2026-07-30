@@ -1,0 +1,42 @@
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.ResetOnSpawn = false
+
+-- Frame หลัก
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 240, 0, 120)
+frame.Position = UDim2.new(0.5, -120, 0.5, -60)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Instance.new("UICorner", frame)
+
+-- ช่องใส่ชื่อเมล็ด
+local box = Instance.new("TextBox", frame)
+box.Size = UDim2.new(0.85, 0, 0, 35)
+box.Position = UDim2.new(0.075, 0, 0.15, 0)
+box.PlaceholderText = "พิมพ์ชื่อเมล็ด..."
+box.Text = "Venom Spore Seed"
+box.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+box.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", box)
+
+-- ปุ่มกดซื้อ
+local btn = Instance.new("TextButton", frame)
+btn.Size = UDim2.new(0.85, 0, 0, 35)
+btn.Position = UDim2.new(0.075, 0, 0.55, 0)
+btn.Text = "ซื้อเมล็ด"
+btn.BackgroundColor3 = Color3.fromRGB(0, 170, 90)
+btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+btn.Font = Enum.Font.SourceSansBold
+Instance.new("UICorner", btn)
+
+-- ระบบซื้อ
+btn.MouseButton1Click:Connect(function()
+	if box.Text ~= "" then
+		local remote = game:GetService("ReplicatedStorage"):FindFirstChild("BuySeedRequest")
+		if remote then
+			remote:FireServer(box.Text, 0)
+		else
+			warn("ไม่พบ BuySeedRequest")
+		end
+	end
+end)
